@@ -258,7 +258,7 @@ function requireAdmin(req: AuthenticatedRequest, res: Response, next: NextFuncti
   });
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
@@ -519,6 +519,11 @@ async function startServer() {
     res.status(201).json({ auditLog: auditStore });
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
   const isProd = process.env.NODE_ENV === 'production';
   const distDir = path.resolve(__dirname, 'dist');
 
@@ -541,4 +546,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}
