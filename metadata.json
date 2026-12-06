@@ -1,0 +1,6 @@
+{
+  "name": "BasaltHost",
+  "description": "High-frequency bare-metal Minecraft server hosting powered by AMD Ryzen 9 7950X and 9950X3D nodes, DDR5 ECC memory, NVMe RAID-10 storage, and Anycast L4/L7 DDoS mitigation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
